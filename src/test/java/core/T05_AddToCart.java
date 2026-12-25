@@ -5,6 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
@@ -93,6 +94,30 @@ public class T05_AddToCart {
         }
         //Fail the test if any needed item was not found
         Assert.assertEquals(counter, itemsNeededList.size(), "All needed items were not added to the cart");
+        Thread.sleep(2000);
+
+        //click on the Add to Cart button
+        d.findElement(By.xpath("//a[contains(@class, 'cart-icon')]")).click();
+        //Click on the Proceed to Checkout button
+        waitForClickable(By.xpath("//button[contains(text(), 'PROCEED TO')]"), 10).click();
+        waitForVisible(By.cssSelector(".promoCode"), 10).sendKeys("rahulshettyacademy");
+        waitForClickable(By.xpath("//button[text()='Apply']"), 10).click();
+        //Print if coupon code successfully applied;
+        String promoMsg=waitForVisible(By.className("promoInfo"),15).getText();
+        if(!promoMsg.equalsIgnoreCase("Code applied ..!")) {
+            System.out.println("Invalid Promo Code");
+        } else
+            System.out.println("Test Case Passed - Valid Promo Code");
+
+        waitForVisible(By.xpath("//button[text()='Place Order']"), 5).click();
+        Thread.sleep(2);
+
+        //Select Country on the next page
+        WebElement country=d.findElement(By.xpath("//div[@class='wrapperTwo']//div/select"));
+        Select countryOption=new Select(country);
+        countryOption.selectByValue("India");
+        //Click on the check box
+        d.findElement(By.className("chkAgree")).click();
         Thread.sleep(2000);
     }
 
