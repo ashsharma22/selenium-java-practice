@@ -13,6 +13,9 @@ target/
 *.iml
 *.ipr
 .idea/
+screenshots/
+downloads/
+
 ### Eclipse ###
 .apt_generated
 .classpath
