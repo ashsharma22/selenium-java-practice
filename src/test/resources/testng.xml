@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org">
+<suite name="All Test Suite" parallel="tests" thread="3">
+
+    <listeners>
+        <listener class-name="testNgtest.Listener"/>
+    </listeners>
+
+    <parameter name="URL" value="https://example.com"/>
+
+    <test verbose="2" preserve-order="true" name="Test1 Suite" parallel="tests" thread="3">
+        <classes>
+            <class name="testNgtest.Test1">
+                <methods>
+                    <include name="test1"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>

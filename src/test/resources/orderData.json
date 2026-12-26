@@ -1,0 +1,12 @@
+[
+  {
+    "email": "user1@test.com",
+    "password": "pass1",
+    "product": "ZARA COAT 3"
+  },
+  {
+    "email": "user2@test.com",
+    "password": "pass2",
+    "product": "ADIDAS ORIGINAL"
+  }
+]
