@@ -1,6 +1,7 @@
 package core;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -77,9 +78,17 @@ public class T17_ECommercTest_Framework {
         waitForSpinnerToGo(10);
         prod.findElement(By.cssSelector("button:last-of-type")).click();
 
-        waitForVisible(By.cssSelector("#toast-container"), 10);
-        waitForSpinnerToGo(10);                              // ★ KEY LOGIC – spinner was blocking the click
-        waitForClickable(By.cssSelector("[routerLink*='cart']"), 10).click();
+        new WebDriverWait(d, Duration.ofSeconds(10))
+                .withMessage("Add to cart toast not shown")
+                .until(ExpectedConditions.textToBePresentInElementLocated(
+                        By.cssSelector("#toast-container"), "Added To Cart"));   // ★ KEY LOGIC – right toast, not any toast
+        waitForSpinnerToGo(10);
+        new WebDriverWait(d, Duration.ofSeconds(10))
+                .ignoring(ElementClickInterceptedException.class)                // ★ KEY LOGIC – retry if covered
+                .until(driver -> {
+                    driver.findElement(By.cssSelector("[routerLink*='cart']")).click();
+                    return true;
+                });
 
         //Check the product in the cart
         waitForVisible(By.cssSelector(".cartSection h3"), 10);

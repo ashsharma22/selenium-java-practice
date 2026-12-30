@@ -15,6 +15,8 @@ target/
 .idea/
 screenshots/
 downloads/
+reports/
+test-output/
 
 ### Eclipse ###
 .apt_generated

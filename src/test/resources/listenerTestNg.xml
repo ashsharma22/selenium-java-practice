@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Practice Suite">
+    <test name="Extent Test">
+        <classes>
+            <class name="utilTest.ExtentReportTest"/>
+        </classes>
+    </test>
+</suite>
